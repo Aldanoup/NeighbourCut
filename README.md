@@ -1,0 +1,125 @@
+# NeighbourCut
+
+NeighbourCut is a premium, owner-operated lawn cutting website for Mississauga and nearby GTA homeowners. The first version is a lightweight one-page site focused on quote requests for mowing, edging, blowing, bagging, and light cleanup.
+
+## Tech Stack
+
+- Next.js App Router
+- React
+- TypeScript
+- Tailwind CSS
+- Zod
+- Supabase
+- Resend
+- Telegram Bot API
+- Vitest
+- Playwright
+- ESLint
+
+## Local Setup
+
+Install Node.js 20.9 or newer, then run:
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+This workspace was scaffolded manually because `node`, `npm`, and `npx` were not available on PATH during initial implementation. Running `npm install` will generate `package-lock.json`.
+
+## Environment Variables
+
+Create `.env.local` from `.env.example`:
+
+```bash
+cp .env.example .env.local
+```
+
+Required production variables:
+
+- `NEXT_PUBLIC_SITE_URL`
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `RESEND_API_KEY`
+- `RESEND_FROM_EMAIL`
+- `QUOTE_NOTIFICATION_EMAIL`
+- `TELEGRAM_BOT_TOKEN`
+- `TELEGRAM_CHAT_ID`
+
+Never expose `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, or `TELEGRAM_BOT_TOKEN` in client-side code.
+
+## Supabase Setup
+
+Create a Supabase project and add this table:
+
+```sql
+create table if not exists public.quote_requests (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  name text not null,
+  phone text not null,
+  email text not null,
+  address text not null,
+  postal_code text not null,
+  city text not null,
+  lawn_size text not null,
+  frequency text not null,
+  grass_condition text not null,
+  bagging_required text not null,
+  cleanup_required text not null,
+  gate_access text not null,
+  preferred_day text,
+  notes text,
+  estimate_min integer,
+  estimate_max integer,
+  estimate_label text not null,
+  source text not null default 'website',
+  status text not null default 'new'
+);
+
+alter table public.quote_requests enable row level security;
+```
+
+The website inserts through the server-only Supabase service role key. Do not add a public insert policy unless the architecture changes.
+
+## Telegram Bot Setup
+
+1. Create a bot with BotFather.
+2. Copy the bot token into `TELEGRAM_BOT_TOKEN`.
+3. Send a message to the bot from your Telegram account.
+4. Use `getUpdates` to find your chat id.
+5. Add it to `TELEGRAM_CHAT_ID`.
+
+## Resend Setup
+
+1. Create a Resend account.
+2. Verify the sending domain.
+3. Create an API key.
+4. Add the key, sender, and destination inbox to `.env.local`.
+
+## Test Commands
+
+```bash
+npm run lint
+npm run test
+npm run test:e2e
+npm run build
+```
+
+Playwright starts the Next.js dev server automatically through `playwright.config.ts`.
+
+## Deployment Notes
+
+The app is Vercel-compatible. Add all environment variables in the hosting provider before production deploys. Confirm Resend domain verification and Telegram chat delivery before sending real quote traffic.
+
+## GitHub Push
+
+After committing locally:
+
+```bash
+git remote add origin https://github.com/YOUR_USERNAME/neighbourcut.git
+git branch -M main
+git push -u origin main
+```
