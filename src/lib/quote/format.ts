@@ -1,3 +1,4 @@
+import { businessConfig } from "@/lib/business";
 import type { QuoteEstimate } from "@/lib/quote/estimate";
 import type { QuoteRequest } from "@/lib/quote/schema";
 
@@ -77,7 +78,7 @@ export function buildQuoteInsertPayload(
 }
 
 export function formatQuoteEmailSubject(quote: QuoteRequest) {
-  return `New NeighbourCut quote request - ${quote.city}, ${quote.postalCode}`;
+  return `New ${businessConfig.name} quote request - ${quote.city}, ${quote.postalCode}`;
 }
 
 export function formatQuoteNotification(
@@ -86,7 +87,7 @@ export function formatQuoteNotification(
   quoteId?: string
 ) {
   const lines = [
-    "New NeighbourCut quote request",
+    `New ${businessConfig.name} quote request`,
     quoteId ? `Quote ID: ${quoteId}` : undefined,
     "",
     `Name: ${quote.name}`,

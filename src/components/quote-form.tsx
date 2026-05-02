@@ -2,6 +2,7 @@
 
 import { type FormEvent, useMemo, useState } from "react";
 import { Loader2, Upload } from "lucide-react";
+import { businessConfig } from "@/lib/business";
 import { getStartingEstimate, type QuoteEstimateInput } from "@/lib/quote/estimate";
 import {
   getQuoteRequestFieldErrors,
@@ -443,7 +444,7 @@ export function QuoteForm() {
         disabled={isSubmitting}
       >
         {isSubmitting ? <Loader2 aria-hidden="true" className="size-5 animate-spin" /> : null}
-        {isSubmitting ? "Sending request" : "Send quote request"}
+        {isSubmitting ? businessConfig.ctas.quoteFormSubmitting : businessConfig.ctas.quoteFormSubmit}
       </button>
     </form>
   );

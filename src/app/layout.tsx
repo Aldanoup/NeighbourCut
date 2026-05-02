@@ -1,19 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import "@/app/globals.css";
+import { businessConfig } from "@/lib/business";
 import { siteConfig } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: siteConfig.title,
   description: siteConfig.description,
-  keywords: [
-    "lawn cutting Mississauga",
-    "lawn mowing Mississauga",
-    "Meadowvale lawn cutting",
-    "Streetsville lawn mowing",
-    "Erin Mills lawn care",
-    "Lisgar lawn cutting"
-  ],
+  keywords: [...businessConfig.seoKeywords],
   openGraph: {
     title: siteConfig.title,
     description: siteConfig.description,

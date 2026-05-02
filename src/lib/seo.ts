@@ -1,28 +1,22 @@
+import { businessConfig } from "@/lib/business";
+
 export const siteConfig = {
-  name: "NeighbourCut",
+  name: businessConfig.name,
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.neighbourcut.ca",
-  title: "NeighbourCut | Premium Lawn Cutting in Mississauga",
-  description:
-    "Owner-operated lawn mowing, edging, blowing, and bagging service in Mississauga and nearby GTA areas."
+  title: `${businessConfig.name} | Premium Lawn Cutting in ${businessConfig.serviceFocus.city}`,
+  description: `Owner-operated lawn mowing, edging, blowing, and bagging service in ${businessConfig.serviceFocus.city} and ${businessConfig.serviceFocus.region} areas.`
 };
 
 export function getLocalBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
-    name: "NeighbourCut",
+    name: businessConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
     areaServed: [
-      "Mississauga",
-      "Meadowvale",
-      "Streetsville",
-      "Erin Mills",
-      "Lisgar",
-      "Central Mississauga",
-      "Brampton",
-      "Etobicoke",
-      "Oakville"
+      ...businessConfig.serviceAreas.actualServed,
+      ...businessConfig.serviceAreas.priority
     ],
     address: {
       "@type": "PostalAddress",
@@ -31,29 +25,13 @@ export function getLocalBusinessJsonLd() {
       addressCountry: "CA"
     },
     priceRange: "$$",
-    makesOffer: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Lawn mowing"
-        }
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Lawn edging"
-        }
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Blowing, bagging, and light cleanup"
-        }
+    makesOffer: businessConfig.services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.title
       }
-    ]
+    }))
   };
 }
 

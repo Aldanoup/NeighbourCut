@@ -1,6 +1,8 @@
 # TODO
 
+- Replace the placeholder public phone number in `src/lib/business.ts`.
 - Add a real before/after photo gallery.
+- Add real operator, equipment, and service-area images under `public/assets/neighbourcut`.
 - Add Supabase Storage uploads for quote photos.
 - Build an admin dashboard for quote review.
 - Add quote status management.

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { businessConfig } from "../../src/lib/business";
 
 test("homepage loads with the primary positioning", async ({ page }) => {
   await page.goto("/");
@@ -7,7 +8,19 @@ test("homepage loads with the primary positioning", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Premium lawn cutting in Mississauga" })
   ).toBeVisible();
-  await expect(page.getByText("Mowing, edging, blowing, and bagging")).toBeVisible();
+  await expect(page.getByText(businessConfig.hero.summary)).toBeVisible();
+  await expect(page.getByTestId("hero-phone-cta")).toHaveAttribute(
+    "href",
+    businessConfig.phone.href
+  );
+  await expect(page.getByLabel("Work photo preview")).toBeVisible();
+  await expect(page.getByRole("heading", { name: businessConfig.about.title })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Careful Work" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Clean Finish" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Local Route Focus" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: businessConfig.serviceArea.title })).toBeVisible();
+  await expect(page.getByLabel(businessConfig.serviceArea.visualLabel)).toBeVisible();
+  await expect(page.getByText(businessConfig.serviceArea.privacyNote)).toBeVisible();
 });
 
 test("quote form validation errors appear", async ({ page }) => {
